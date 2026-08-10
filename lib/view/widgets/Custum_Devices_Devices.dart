@@ -447,6 +447,7 @@ class _ConnectionStatus extends StatelessWidget {
       child: Container(
         height: Appsize.bottomConnectStatus,
         width: Appsize.sizewidth,
+        alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Appsize.RadiusM),
           border: Border.all(width: 1, color: AppColor.gray5d),
