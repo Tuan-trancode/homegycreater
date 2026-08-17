@@ -27,7 +27,7 @@ class _MaincameraState extends State<Maincamera> {
             children: [
               Container(
                 margin: EdgeInsets.symmetric(horizontal: 16),
-                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
                   color: AppColor.white,
                   boxShadow: [
@@ -59,21 +59,41 @@ class _MaincameraState extends State<Maincamera> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(camera.navCamera[0].id),
-                            Text(camera.navCamera[0].name),
+                            Row(
+                              children: [
+                                Text(
+                                  camera.navCamera[0].name,
+                                  style: TextStyle(
+                                    fontSize: Appsize.fontSizeBody,
+                                    fontWeight: AppfontWeight.darkColor,
+                                  ),
+                                ),
+                                SizedBox(width: Appsize.sizeDistanceS),
+                                ConnectionStatus(
+                                  fontText: Appsize.fontSizeCaption,
+                                  heightFilter: Appsize.heightStatus,
+                                  width: Appsize.widthStatus,
+                                  colorbackground: AppColor.orangeS,
+                                  textcenter: 'Running',
+                                  ontap: () {},
+                                  colorText: AppColor.orangeM,
+                                  colorBoder: AppColor.orangeS,
+                                ),
+                              ],
+                            ),
+                            Text(
+                              camera.navCamera[0].room,
+                              style: TextStyle(
+                                color: AppColor.gray8,
+                                fontSize: Appsize.fontSizeCaption,
+                              ),
+                            ),
                           ],
                         ),
                         SizedBox(width: Appsize.sizeDistanceM),
-                        ConnectionStatus(
-                          colorbackground: AppColor.orangeS,
-                          textcenter: 'Running',
-                          ontap: () {},
-                          colorText: AppColor.orangeM,
-                          colorBoder: AppColor.orangeS,
-                        ),
                       ],
                     ),
-                    SizedBox(height: Appsize.sizeDistanceS),
+                    SizedBox(height: Appsize.sizeDistanceM),
 
                     ClipRRect(
                       borderRadius: BorderRadiusGeometry.circular(

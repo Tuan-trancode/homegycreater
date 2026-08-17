@@ -15,6 +15,8 @@ class Appsize {
   static const double bottomChild = 50;
   static const double sizeDistanceM = 16;
   static const double sizeDistanceS = 8;
+  static const double widthStatus = 62;
+  static const double heightStatus = 26;
 
   static const double wbottomDevices = 49;
   static const double hBottomDevices = 26;

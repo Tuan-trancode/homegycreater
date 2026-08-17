@@ -18,8 +18,8 @@ class CameraProvider extends ChangeNotifier {
   VideoController get controller => _controller;
   final List<CameraModel> navCamera = [
     CameraModel(
-      id: '1',
-      name: 'cong ty ',
+      id: '01 ',
+      name: 'Camera02',
       rstUrl: 'rtsp://admin:admin@192.168.110.50/V_ENC_000',
       status: 1,
       room: 'Living room ',

@@ -9,6 +9,8 @@ class ConnectionStatus extends StatelessWidget {
   final Color colorText;
   final Color colorBoder;
   final double? heightFilter;
+  final double? width;
+  final double? fontText;
 
   const ConnectionStatus({
     super.key,
@@ -18,6 +20,8 @@ class ConnectionStatus extends StatelessWidget {
     required this.colorText,
     required this.colorBoder,
     this.heightFilter,
+    this.width,
+    this.fontText,
   });
 
   @override
@@ -27,14 +31,18 @@ class ConnectionStatus extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: Appsize.paddingS),
         height: heightFilter,
-        width: Appsize.sizewidth,
+        width: width,
+
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Appsize.RadiusM),
           border: Border.all(width: 1, color: colorBoder),
           color: colorbackground,
         ),
-        child: Text(textcenter, style: TextStyle(color: colorText)),
+        child: Text(
+          textcenter,
+          style: TextStyle(color: colorText, fontSize: fontText),
+        ),
       ),
     );
   }
