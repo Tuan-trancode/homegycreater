@@ -10,4 +10,5 @@ class AppColor {
   static const Color orangeM = Color(0xffF3951E);
   static const Color orangeS = Color(0xffFDEDD8);
   static const Color green = Color(0xff00AB56);
+  static const Color gray3d = Color(0xff3D3D3D);
 }

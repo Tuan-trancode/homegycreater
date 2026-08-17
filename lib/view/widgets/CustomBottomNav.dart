@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:homegycreater/core/contants/app_color.dart';
 import 'package:homegycreater/core/extensions/resposive_exp.dart';
-import 'package:homegycreater/models/nav_item_model.dart';
-import 'package:homegycreater/controler/myhome_provider.dart';
+
 import 'package:homegycreater/core/contants/appsize.dart';
+import 'package:homegycreater/screen_device_device/controller/myhome_provider.dart';
+import 'package:homegycreater/screen_device_device/model/models/nav_item_model.dart';
+
 import 'package:provider/provider.dart';
 
 class Custombottomnav extends StatelessWidget {

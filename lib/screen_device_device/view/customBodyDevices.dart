@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:homegycreater/controler/myhome_provider.dart';
+
 import 'package:homegycreater/core/contants/app_color.dart';
 import 'package:homegycreater/core/contants/appsize.dart';
 import 'package:homegycreater/core/extensions/resposive_exp.dart';
-import 'package:homegycreater/models/nav_snake.dart';
+import 'package:homegycreater/screen_device_camera/view/custumBodyCamras.dart';
+import 'package:homegycreater/screen_device_device/controller/myhome_provider.dart';
+
+import 'package:homegycreater/screen_device_device/model/models/nav_snake.dart';
+import 'package:homegycreater/screen_device_device/view/custum_Devices_Devices.dart';
+import 'package:homegycreater/screen_device_device/view/showmodalDevices.dart';
+
 import 'package:provider/provider.dart';
-import 'package:homegycreater/view/widgets/Custum_Devices_Devices.dart';
 
 class Custombodydevices extends StatelessWidget {
   const Custombodydevices({super.key});
@@ -20,25 +25,34 @@ class Custombodydevices extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(height: Appsize.sizeDistanceS),
-              SizedBox(
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 16),
+                decoration: BoxDecoration(
+                  color: AppColor.graye8,
+                  borderRadius: BorderRadius.circular(Appsize.RadiusM),
+                ),
                 height: Appsize.searchBarheight * context.h,
                 width: double.infinity,
 
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: List.generate(
-                    provider.navSnakeList.length,
-                    (index) => Expanded(
-                      child: _builNavHeader(
-                        context,
-                        text: provider.navSnakeList[index],
-                        ontap: () => provider.ontapPressed(index),
-                        backgroundColor: provider.selectedButtomheader == index
-                            ? AppColor.white
-                            : AppColor.graye8,
-                        colorText: provider.selectedButtomheader == index
-                            ? AppColor.black
-                            : AppColor.gray8,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: List.generate(
+                      provider.navSnakeList.length,
+                      (index) => Expanded(
+                        child: _builNavHeader(
+                          context,
+                          text: provider.navSnakeList[index],
+                          ontap: () => provider.ontapPressed(index),
+                          backgroundColor:
+                              provider.selectedButtomheader == index
+                              ? AppColor.white
+                              : AppColor.graye8,
+                          colorText: provider.selectedButtomheader == index
+                              ? AppColor.black
+                              : AppColor.gray8,
+                        ),
                       ),
                     ),
                   ),
@@ -59,9 +73,9 @@ class Custombodydevices extends StatelessWidget {
       case 0:
         return const CustumDevicesMain();
       case 1:
-        return const Center(child: Text('Group'));
+        return const Showmodaldevices();
       case 2:
-        return const Center(child: Text('Cameras'));
+        return const Custumbodycamras();
       default:
         return const SizedBox.shrink();
     }

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:homegycreater/controler/myhome_provider.dart';
-import 'package:homegycreater/view/widgets/CustomBodyDevices.dart';
-import 'package:homegycreater/view/widgets/CustomBottomNav.dart';
-import 'package:homegycreater/view/widgets/CustumAppBar.dart';
+import 'package:homegycreater/screen_device_device/controller/myhome_provider.dart';
+import 'package:homegycreater/screen_device_device/view/customBodyDevices.dart';
+
+import 'package:homegycreater/view/widgets/customBottomNav.dart';
+import 'package:homegycreater/view/widgets/custumAppBar.dart';
 import 'package:provider/provider.dart';
 
 class Myhome extends StatelessWidget {
@@ -24,9 +25,9 @@ class Myhome extends StatelessWidget {
   Widget _buildBodyContextmain(int selected) {
     switch (selected) {
       case 0:
-        return const Custombodydevices();
-      case 1:
         return Center(child: Text('Tuan tran'));
+      case 1:
+        return const Custombodydevices();
       case 2:
         return Center(child: Image.asset('assets/images/bao_lam.png'));
       case 3:

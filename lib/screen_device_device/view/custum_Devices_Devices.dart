@@ -1,18 +1,23 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
-import 'package:homegycreater/controler/myhome_provider.dart';
+
 import 'package:homegycreater/core/contants/app_assets.dart';
 import 'package:homegycreater/core/contants/app_color.dart';
 import 'package:homegycreater/core/contants/app_string.dart';
 import 'package:homegycreater/core/contants/appsize.dart';
 import 'package:homegycreater/core/extensions/resposive_exp.dart';
+import 'package:homegycreater/screen_device_device/controller/myhome_provider.dart';
 import 'package:provider/provider.dart';
+
+import '../../view/widgets/show_Filter.dart';
 
 class CustumDevicesMain extends StatelessWidget {
   const CustumDevicesMain({super.key});
 
   @override
+  // main
   Widget build(BuildContext context) {
-    int Scale = 1;
     return Consumer<MyhomeProvider>(
       builder: (context, provider, child) {
         return Column(
@@ -25,7 +30,7 @@ class CustumDevicesMain extends StatelessWidget {
     );
   }
 
-  //logic trong man
+  //logic in displays
   Widget _builDeviceBody(BuildContext context, int selected) {
     switch (selected) {
       case 0:
@@ -34,9 +39,14 @@ class CustumDevicesMain extends StatelessWidget {
         return _builDevicesDeteil(
           ontapfilter: () {
             showModalBottomSheet(
+              isScrollControlled: true,
               context: context,
               builder: ((context) {
-                return showModalfilter(onPressed: () {});
+                return showModalfilter(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                );
               }),
             );
           },
@@ -47,6 +57,7 @@ class CustumDevicesMain extends StatelessWidget {
   }
 }
 
+//nut add
 class _bottomAddDevices extends StatelessWidget {
   final VoidCallback ontap;
   const _bottomAddDevices({super.key, required this.ontap});
@@ -88,12 +99,14 @@ class _bottomAddDevices extends StatelessWidget {
   }
 }
 
+// display zero
 class _bodyBuil0 extends StatelessWidget {
   const _bodyBuil0({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Image.asset(AppAssets.mainDevices),
         SizedBox(height: 16 * context.h),
@@ -115,6 +128,7 @@ class _bodyBuil0 extends StatelessWidget {
   }
 }
 
+// buttom devices
 class _builDevices extends StatelessWidget {
   final Color backgroundColor;
   final Color backgroundStack;
@@ -198,15 +212,15 @@ class _builDevices extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: Appsize.sizeDistanceM),
+          SizedBox(height: Appsize.sizeDistanceM * context.h),
           Text(textTilte, style: TextStyle(color: AppColor.black)),
-          SizedBox(height: Appsize.sizeDistanceM),
+          SizedBox(height: Appsize.sizeDistanceM * context.h),
           Text(textDetail, style: TextStyle(color: AppColor.gray8)),
           GestureDetector(
             onTap: ontap,
             child: Container(
-              height: Appsize.hBottomDevices,
-              width: Appsize.wbottomDevices,
+              height: Appsize.hBottomDevices * context.h,
+              width: Appsize.wbottomDevices * context.w,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(Appsize.RadiusM),
@@ -221,6 +235,7 @@ class _builDevices extends StatelessWidget {
   }
 }
 
+//Seconds Display
 class _builDevicesDeteil extends StatelessWidget {
   final VoidCallback ontapfilter;
   const _builDevicesDeteil({super.key, required this.ontapfilter});
@@ -229,6 +244,7 @@ class _builDevicesDeteil extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<MyhomeProvider>(
       builder: (context, provider, child) {
+        final displayList = provider.filteredDeviceList;
         return Container(
           color: AppColor.grayf6,
           child: Column(
@@ -240,7 +256,7 @@ class _builDevicesDeteil extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('${provider.navDevicesList.length}  devices'),
+                    Text('${displayList.length}  devices'),
                     GestureDetector(
                       onTap: ontapfilter,
                       child: Container(
@@ -273,12 +289,13 @@ class _builDevicesDeteil extends StatelessWidget {
                 ),
               ),
               SizedBox(height: Appsize.sizeDistanceM * context.h),
+              //Liệt kê số lượng phần tử trong mảng
               Expanded(
                 child: GridView.builder(
                   shrinkWrap: true,
 
                   padding: EdgeInsets.symmetric(horizontal: Appsize.RadiusM),
-                  itemCount: provider.navDevicesList.length,
+                  itemCount: displayList.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2, // số lượng cột trong Girdview
                     crossAxisSpacing:
@@ -289,17 +306,20 @@ class _builDevicesDeteil extends StatelessWidget {
                         1, //tỉ lệ chiều rộng/tỉ lệ chiều cao của cái thẻ
                   ),
                   itemBuilder: (context, index) {
-                    final device = provider.navDevicesList[index];
+                    final device = displayList[index];
+                    final originalIndex = provider.navDevicesList.indexOf(
+                      device,
+                    );
                     return _builDevices(
                       ontap: () {
                         context.read<MyhomeProvider>().changedStateNavList(
-                          index,
+                          originalIndex,
                           changgedStatus: !device.changgedStatus,
                         );
                       },
                       ontapStack: () {
                         context.read<MyhomeProvider>().changedStateNavList(
-                          index,
+                          originalIndex,
                           isOnOff: !device.isOnOff,
                         );
                       },
@@ -317,8 +337,8 @@ class _builDevicesDeteil extends StatelessWidget {
                       topState: device.isOnOff
                           ? AppColor.green
                           : AppColor.gray8,
-                      textTilte: device.TextTile,
-                      textDetail: device.TextBody,
+                      textTilte: device.textTile,
+                      textDetail: device.textBody,
                       textButtom: device.changgedStatus ? 'open' : 'close',
                       colorButtom: device.changgedStatus
                           ? AppColor.orangeS
@@ -334,127 +354,6 @@ class _builDevicesDeteil extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-class showModalfilter extends StatelessWidget {
-  final VoidCallback onPressed;
-  const showModalfilter({super.key, required this.onPressed});
-
-  @override
-  Widget build(BuildContext context) {
-    return Consumer<MyhomeProvider>(
-      builder: (context, provider, child) {
-        return Container(
-          width: double.infinity,
-          color: AppColor.white,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Appsize.paddingM),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: Appsize.sizeDistanceS),
-                SizedBox(
-                  width: double.infinity,
-                  height: Appsize.hBottomfilter,
-                  child: Stack(
-                    children: [
-                      Align(
-                        alignment: Alignment.center,
-                        child: Text(
-                          AppString.bottomFilter_Devices,
-                          style: TextStyle(
-                            fontSize: Appsize.fontSizeTitle,
-                            fontWeight: AppfontWeight.darkColor,
-                          ),
-                        ),
-                      ),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: IconButton(
-                          onPressed: onPressed,
-                          icon: Icon(Icons.backpack),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: Appsize.sizeDistanceM),
-                Text(
-                  AppString.connectionStatusDevices,
-                  style: TextStyle(
-                    fontSize: Appsize.fontSizeTitle,
-                    fontWeight: AppfontWeight.darkColor,
-                  ),
-                ),
-                SizedBox(height: Appsize.sizeDistanceM),
-                SizedBox(
-                  height: Appsize.bottomConnectStatus,
-                  width: double.infinity,
-                  child: Row(
-                    children: List.generate(
-                      provider.navConnnectionsList.length,
-                      (index) {
-                        final conectionStatus =
-                            provider.navConnnectionsList[index];
-                        return Expanded(
-                          child: _ConnectionStatus(
-                            colorbackground: provider.selectedStatus == index
-                                ? AppColor.orangeM
-                                : AppColor.grayf6,
-                            colorText: provider.selectedStatus == index
-                                ? AppColor.white
-                                : AppColor.black,
-                            textcenter: conectionStatus.static,
-                            ontap: () {
-                              provider.ontapStatus(index);
-                            },
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _ConnectionStatus extends StatelessWidget {
-  final Color colorbackground;
-  final String textcenter;
-  final VoidCallback ontap;
-  final Color colorText;
-  const _ConnectionStatus({
-    super.key,
-    required this.colorbackground,
-    required this.textcenter,
-    required this.ontap,
-    required this.colorText,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: ontap,
-      child: Container(
-        height: Appsize.bottomConnectStatus,
-        width: Appsize.sizewidth,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(Appsize.RadiusM),
-          border: Border.all(width: 1, color: AppColor.gray5d),
-          color: colorbackground,
-        ),
-        child: Text(textcenter, style: TextStyle(color: colorText)),
-      ),
     );
   }
 }

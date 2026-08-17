@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
 class NavDevicesModal {
-  final IconData IconPath;
+  final IconData iconData;
   final bool isOnOff;
-  final String TextTile;
-  final String TextBody;
+  final String textTile;
+  final String textBody;
   final bool changgedStatus;
   const NavDevicesModal({
-    required this.IconPath,
+    required this.iconData,
     required this.isOnOff,
-    required this.TextTile,
-    required this.TextBody,
+    required this.textTile,
+    required this.textBody,
     required this.changgedStatus,
   });
 }
